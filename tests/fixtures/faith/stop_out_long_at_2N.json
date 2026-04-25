@@ -1,0 +1,23 @@
+{
+  "name": "stop_out_long_at_2N",
+  "source": "Derived directly from Faith (2007) stop specification: stop at 2N below long entry.",
+  "description": "Force N to a known value via constant unit-range bars, then breakout, then a deep low that triggers the 2N stop.",
+  "agent_config": {
+    "s1_entry_lookback": 20,
+    "s1_exit_lookback": 10,
+    "atr_lookback": 20,
+    "atr_method": "wilder",
+    "use_losing_trade_filter": false,
+    "max_units": 4,
+    "stop_n": 2.0,
+    "pyramid_spacing_n": 0.5,
+    "initial_capital": 1000000.0,
+    "risk_per_unit": 0.01,
+    "systems": ["system1"]
+  },
+  "bars_pattern": "controlled_n_then_breakout_then_stop",
+  "expected_orders": [
+    {"bar_index": 20, "system": "system1", "side": "buy", "reason": "entry_s1", "unit_index": 1},
+    {"bar_index": 21, "system": "system1", "side": "sell", "reason": "stop"}
+  ]
+}

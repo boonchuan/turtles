@@ -1,0 +1,26 @@
+{
+  "name": "system1_entry_long_breakout",
+  "source": "Derived directly from Faith (2007) System 1: long entry on 20-day Donchian high breakout (close > max of prior 20 closes).",
+  "description": "Twenty flat bars at 100, then bar 21 closes at 102. Exactly one System 1 long entry expected on bar 21 (index 20).",
+  "agent_config": {
+    "s1_entry_lookback": 20,
+    "s1_exit_lookback": 10,
+    "atr_lookback": 20,
+    "atr_method": "wilder",
+    "use_losing_trade_filter": false,
+    "max_units": 4,
+    "stop_n": 2.0,
+    "pyramid_spacing_n": 0.5,
+    "initial_capital": 1000000.0,
+    "risk_per_unit": 0.01,
+    "systems": ["system1"]
+  },
+  "bars_pattern": "flat_then_breakout",
+  "flat_price": 100.0,
+  "flat_bars": 20,
+  "breakout_close": 102.0,
+  "tail_bars": 4,
+  "expected_orders": [
+    {"bar_index": 20, "system": "system1", "side": "buy", "reason": "entry_s1", "unit_index": 1}
+  ]
+}

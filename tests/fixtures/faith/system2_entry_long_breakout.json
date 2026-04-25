@@ -1,0 +1,26 @@
+{
+  "name": "system2_entry_long_breakout",
+  "source": "Derived directly from Faith (2007) System 2: 55-day Donchian high breakout, no losing-trade filter.",
+  "description": "Fifty-five flat bars at 100, then breakout to 103. One System 2 long entry expected.",
+  "agent_config": {
+    "s2_entry_lookback": 55,
+    "s2_exit_lookback": 20,
+    "atr_lookback": 20,
+    "atr_method": "wilder",
+    "use_losing_trade_filter": false,
+    "max_units": 4,
+    "stop_n": 2.0,
+    "pyramid_spacing_n": 0.5,
+    "initial_capital": 1000000.0,
+    "risk_per_unit": 0.01,
+    "systems": ["system2"]
+  },
+  "bars_pattern": "flat_then_breakout",
+  "flat_price": 100.0,
+  "flat_bars": 55,
+  "breakout_close": 103.0,
+  "tail_bars": 5,
+  "expected_orders": [
+    {"bar_index": 55, "system": "system2", "side": "buy", "reason": "entry_s2", "unit_index": 1}
+  ]
+}

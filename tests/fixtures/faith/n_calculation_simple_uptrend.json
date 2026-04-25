@@ -1,0 +1,26 @@
+{
+  "name": "n_calculation_simple_uptrend",
+  "source": "Derived directly from Faith (2007) ATR specification: TR = max(H-L, |H-prev_C|, |L-prev_C|); N is Wilder EWMA with lambda = 1/L initialised to mean of first L true ranges.",
+  "description": "Simple monotonically rising bars with constant intra-bar range. Verifies the N computation against hand calculation.",
+  "agent_config": {
+    "atr_lookback": 5,
+    "atr_method": "wilder"
+  },
+  "bars": [
+    {"date": "2020-01-01", "open": 100.0, "high": 101.0, "low":  99.0, "close": 100.0, "volume": 1000000},
+    {"date": "2020-01-02", "open": 100.0, "high": 102.0, "low": 100.0, "close": 101.0, "volume": 1000000},
+    {"date": "2020-01-03", "open": 101.0, "high": 103.0, "low": 101.0, "close": 102.0, "volume": 1000000},
+    {"date": "2020-01-04", "open": 102.0, "high": 104.0, "low": 102.0, "close": 103.0, "volume": 1000000},
+    {"date": "2020-01-05", "open": 103.0, "high": 105.0, "low": 103.0, "close": 104.0, "volume": 1000000},
+    {"date": "2020-01-06", "open": 104.0, "high": 106.0, "low": 104.0, "close": 105.0, "volume": 1000000},
+    {"date": "2020-01-07", "open": 105.0, "high": 107.0, "low": 105.0, "close": 106.0, "volume": 1000000},
+    {"date": "2020-01-08", "open": 106.0, "high": 108.0, "low": 106.0, "close": 107.0, "volume": 1000000},
+    {"date": "2020-01-09", "open": 107.0, "high": 109.0, "low": 107.0, "close": 108.0, "volume": 1000000},
+    {"date": "2020-01-10", "open": 108.0, "high": 110.0, "low": 108.0, "close": 109.0, "volume": 1000000}
+  ],
+  "_derivation_notes": [
+    "All TR values equal 2.0 by construction. Init N at end of bar 5 = mean(2,2,2,2,2) = 2.0. Wilder recursion preserves N at 2.0 thereafter."
+  ],
+  "expected_n": [null, null, null, null, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0],
+  "tolerance_n": 1.0e-9
+}

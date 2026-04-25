@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the working paper."
+title: "Turtles: A Reproducible Pipeline for Execution-Cost Decomposition in Trend-Following Strategies"
+authors:
+  - family-names: "Lim"
+    given-names: "Boon Chuan"
+    affiliation: "Independent Researcher, Singapore"
+version: "0.5.0"
+date-released: "2026-04"
+license: MIT
+repository-code: "https://github.com/boonchuan/turtles"
+preferred-citation:
+  type: article
+  title: "Are the Turtles Still Beating the Market? A Cost-Decomposition Pipeline for Trend-Following Strategies"
+  authors:
+    - family-names: "Lim"
+      given-names: "Boon Chuan"
+      affiliation: "Independent Researcher, Singapore"
+  year: 2026
+  status: working-paper
+  notes: "Working Paper v0.5; available on SSRN"
